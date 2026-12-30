@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURAVEST | Financial Education & Trading Simulator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--gold:#d9bd83;--green:#16c784;--red:#ea3943;--panel:#10243a}
+body{font-family:Arial,sans-serif;background:#071525;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 6%;background:#08192a;border-bottom:1px solid #d9bd8355;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:bold;letter-spacing:4px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:16px}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:75vh;display:flex;align-items:center;padding:80px 8%;background:radial-gradient(circle at 80% 30%,#294461,#071525 60%)}
+.hero-content{max-width:720px}
+.hero h1{font-size:clamp(42px,8vw,78px);letter-spacing:4px;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero p,.about,.founder p{color:#c5d1dd;line-height:1.9}
+.btn{display:inline-block;padding:14px 24px;margin-top:18px;background:var(--gold);color:#071525;font-weight:bold;border:0;border-radius:5px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+section{padding:75px 7%}
+.title{text-align:center;color:var(--gold);font-size:32px;margin-bottom:30px}
+.about{max-width:800px;margin:auto;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.card,.panel{background:var(--panel);padding:28px;border:1px solid #d9bd8344;border-radius:12px}
+.card h3{color:var(--gold);margin-bottom:12px}
+.card p{color:#c5d1dd;line-height:1.7}
+.founder{background:#0b1d30;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.founder img{display:block;width:100%;max-width:460px;height:auto;object-fit:cover;border-radius:14px;border:2px solid var(--gold)}
+.founder h3{font-size:30px;color:var(--gold);margin-bottom:14px}
+.panel{max-width:900px;margin:22px auto}
+input{display:block;width:100%;padding:14px;margin:12px 0;background:#071525;border:1px solid #52677b;border-radius:5px;color:white;font-size:16px}
+#accountMessage,#tradeMessage{color:var(--gold);margin-top:15px;line-height:1.7}
+.balance{font-size:clamp(32px,6vw,52px);margin:18px 0}
+.demo-label{color:var(--gold);font-size:12px;letter-spacing:2px}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:20px}
+.market-stat{background:#0a1a2b;padding:20px;border-radius:9px}
+.market-stat p{color:#aebdca;font-size:13px;margin-bottom:8px}
+.market-stat strong{font-size:24px}
+canvas{display:block;width:100%;height:260px;margin-top:20px;background:#091a2b;border-radius:9px}
+.trade-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.buy{background:var(--green);color:white}.sell{background:var(--red);color:white}
+.note{font-size:12px;color:#aab6c3;line-height:1.6;margin-top:16px}
+footer{background:#050f1a;padding:36px 7%;text-align:center;color:#aab6c3;line-height:2}
+footer h2{color:var(--gold);letter-spacing:4px}
+.whatsapp{position:fixed;right:18px;bottom:18px;background:#16a765;color:white;padding:13px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:20}
+@media(max-width:760px){header{flex-direction:column}nav{justify-content:center}.founder{grid-template-columns:1fr}.founder img{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AURAVEST</div>
+  <nav>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#markets">Features</a>
+    <a href="#founder">Founder</a><a href="#account">Account</a><a href="#trading">Trading</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>WELCOME TO <span>AURAVEST</span></h1>
+    <p>A modern financial education and trading-simulation experience built around technology, market knowledge and responsible decision-making.</p>
+    <a class="btn" href="#about">DISCOVER AURAVEST</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="title">ABOUT AURAVEST</h2>
+  <p class="about">Auravest is presented here as a financial education and technology brand. Explore market concepts, learn how price movements work and practise with clearly labelled simulated data.</p>
+</section>
+
+<section id="markets">
+  <h2 class="title">OUR FEATURES</h2>
+  <div class="cards">
+    <article class="card"><h3>Market Education</h3><p>Learn the basics of financial markets and how prices can move.</p></article>
+    <article class="card"><h3>Trading Simulator</h3><p>Explore a practice environment using fictional demo prices and demo actions.</p></article>
+    <article class="card"><h3>Market Analysis</h3><p>View an animated example chart and learn to interpret upward and downward movements.</p></article>
+  </div>
+</section>
+
+<section class="founder" id="founder">
+  <div>
+    <h2 class="title" style="text-align:left">MEET THE FOUNDER</h2>
+    <h3>Ebuka Molokwu</h3>
+    <p>Founder profile for AURAVEST. This profile is a website presentation and should only be published with the person's permission and an accurate description of their role.</p>
+  </div>
+  <div>
+    <img src="./ebuka.png" alt="Photograph provided for the Auravest founder profile">
+  </div>
+</section>
+
+<section id="account">
+  <h2 class="title">AURAVEST DEMO ACCOUNT</h2>
+  <div class="panel">
+    <h3 style="color:var(--gold)">Create a demo profile</h3>
+    <p class="note">This sample form does not create a real customer account or securely store credentials.</p>
+    <input id="signupName" placeholder="Full name" autocomplete="name">
+    <input id="signupEmail" type="email" placeholder="Email address" autocomplete="email">
+    <button class="btn" id="signupButton" type="button">CREATE DEMO PROFILE</button>
+    <hr style="margin:25px 0;border-color:#52677b">
+    <h3 style="color:var(--gold)">Enter demo dashboard</h3>
+    <input id="loginName" placeholder="Your name">
+    <button class="btn" id="loginButton" type="button">OPEN DEMO DASHBOARD</button>
+    <p id="accountMessage" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="dashboard">
+  <h2 class="title">TRADING DASHBOARD</h2>
+  <div class="panel">
+    <p class="demo-label">SIMULATED DEMO BALANCE</p>
+    <div class="balance">₦30,000,000.00</div>
+    <p class="note">Fictional demonstration funds only. This balance is not a real account balance and cannot be deposited or withdrawn.</p>
+    <div class="market-grid">
+      <div class="market-stat"><p>Skyrocket demo price</p><strong id="marketPrice">$150.00</strong></div>
+      <div class="market-stat"><p>Change from start</p><strong id="percentage" style="color:var(--green)">+0.00%</strong></div>
+      <div class="market-stat"><p>Market status</p><strong style="color:var(--green)">DEMO</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="trading">
+  <h2 class="title">SKYROCKET TRADING SIMULATOR</h2>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div><p class="note">SIMULATED ASSET</p><h3 style="color:var(--gold)">SKYROCKET / USD</h3></div>
+      <div><strong id="chartPrice" style="font-size:27px">$150.00</strong><p id="chartPercentage" style="color:var(--green)">+0.00%</p></div>
+    </div>
+    <canvas id="skyChart" aria-label="Animated fictional red and green candlestick chart"></canvas>
+    <div class="trade-buttons">
+      <button class="btn buy" id="buyButton" type="button">BUY SIMULATION</button>
+      <button class="btn sell" id="sellButton" type="button">SELL SIMULATION</button>
+    </div>
+    <p id="tradeMessage" aria-live="polite">Waiting for simulated market movement...</p>
+    <p class="note">All prices and chart movements are randomly generated demonstration data. Buy and sell buttons only display a practice message; no order, asset purchase, profit or loss is created.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="title">CONTACT AURAVEST</h2>
+  <p class="about">For enquiries, contact the team through WhatsApp.</p>
+  <div style="text-align:center"><a class="btn" href="https://wa.me/2347062989743" target="_blank" rel="noopener">CHAT ON WHATSAPP</a></div>
+</section>
+
+<footer>
+  <h2>AURAVEST</h2>
+  <p>Technology | Innovation | Knowledge</p>
+  <p>© 2026 AURAVEST. All Rights Reserved.</p>
+  <p class="note">Financial education and trading-simulation demonstration. Not a brokerage or live investment service.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/2347062989743" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+const $ = id => document.getElementById(id);
+
+$("signupButton").addEventListener("click", () => {
+  const name = $("signupName").value.trim();
+  const email = $("signupEmail").value.trim();
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    $("accountMessage").textContent = "Enter your name and a valid email address.";
+    return;
+  }
+  $("loginName").value = name;
+  $("accountMessage").textContent = "Demo profile details accepted for this page session. No real account was created.";
+});
+
+$("loginButton").addEventListener("click", () => {
+  const name = $("loginName").value.trim();
+  if (!name) {
+    $("accountMessage").textContent = "Enter your name to open the demo dashboard.";
+    return;
+  }
+  $("accountMessage").textContent = "Welcome to the Auravest demo, " + name + ".";
+  $("dashboard").scrollIntoView({behavior:"smooth"});
+});
+
+const canvas = $("skyChart");
+const ctx = canvas.getContext("2d");
+let currentPrice = 150;
+let candles = [];
+
+for (let i = 0; i < 32; i++) {
+  const open = currentPrice;
+  const close = Math.max(1, open + (Math.random() - 0.5) * 4);
+  candles.push({open, close, high:Math.max(open,close)+Math.random()*2, low:Math.min(open,close)-Math.random()*2});
+  currentPrice = close;
+}
+const startingPrice = currentPrice;
+
+function drawChart() {
+  const width = Math.max(280, canvas.clientWidth);
+  const height = 260;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,width,height);
+
+  const values = candles.flatMap(c => [c.high,c.low]);
+  const min = Math.min(...values)-2;
+  const max = Math.max(...values)+2;
+  const range = max-min || 1;
+  const y = value => height-18-((value-min)/range)*(height-36);
+
+  ctx.strokeStyle = "#263c50";
+  ctx.lineWidth = 1;
+  for(let i=1;i<5;i++){
+    const gy=i*height/5;
+    ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(width,gy);ctx.stroke();
+  }
+
+  const gap=width/candles.length;
+  candles.forEach((c,i)=>{
+    const x=i*gap+gap/2;
+    const rising=c.close>=c.open;
+    const color=rising?"#16c784":"#ea3943";
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();
+    const top=y(Math.max(c.open,c.close));
+    const bottom=y(Math.min(c.open,c.close));
+    ctx.fillRect(x-gap*.3,top,Math.max(2,gap*.6),Math.max(3,bottom-top));
+  });
+}
+
+function updateMarket(){
+  const previous=currentPrice;
+  currentPrice=Math.max(1,currentPrice+(Math.random()-.5)*5);
+  candles.push({
+    open:previous,close:currentPrice,
+    high:Math.max(previous,currentPrice)+Math.random()*1.5,
+    low:Math.min(previous,currentPrice)-Math.random()*1.5
+  });
+  if(candles.length>32)candles.shift();
+
+  const change=((currentPrice-startingPrice)/startingPrice)*100;
+  const label=(change>=0?"+":"")+change.toFixed(2)+"%";
+  const color=change>=0?"#16c784":"#ea3943";
+
+  $("marketPrice").textContent="$"+currentPrice.toFixed(2);
+  $("chartPrice").textContent="$"+currentPrice.toFixed(2);
+  $("percentage").textContent=label;
+  $("chartPercentage").textContent=label;
+  $("percentage").style.color=color;
+  $("chartPercentage").style.color=color;
+  drawChart();
+}
+
+function simulateTrade(side){
+  $("tradeMessage").textContent=side+" practice action recorded at the fictional demo price of $"+currentPrice.toFixed(2)+". No real trade was placed.";
+}
+$("buyButton").addEventListener("click",()=>simulateTrade("BUY"));
+$("sellButton").addEventListener("click",()=>simulateTrade("SELL"));
+window.addEventListener("resize",drawChart);
+drawChart();
+setInterval(updateMarket,1500);
+</script>
+</body>
+</html>
